@@ -273,7 +273,7 @@ function initInlineProteinCalculator(): void {
                 data-pack="${packIndices.join(',')}"
                 data-names="${escapeHtml(packNames.join('|'))}"
               >
-                ${packAddedFeedback ? 'Added Suggested 3-Pack to Cart' : 'Add Suggested 3-Pack (₹249)'}
+                ${packAddedFeedback ? 'Added Suggested 3-Pack to Cart' : 'Add Suggested 3-Pack ($7.48)'}
               </button>
             </div>
 

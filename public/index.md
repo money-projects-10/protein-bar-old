@@ -8,15 +8,15 @@
 
 ---
 
-## Five Bold Flavours (₹99 / bar)
+## Five Bold Flavours ($2.99 / bar)
 
 | Flavour | Real Ingredients | Protein | Price |
 | --- | --- | --- | --- |
-| **Peanut Cocoa** | Peanuts, oats, dates, cocoa, pea protein, sea salt | 12g | ₹99 |
-| **Berry Oat** | Oats, blueberries, raspberries, dates, pea protein, almonds | 12g | ₹99 |
-| **Salted Caramel** | Dates, cashews, oats, pea protein, sea salt, vanilla | 12g | ₹99 |
-| **Mint Chip** | Oats, dark chocolate, almonds, pea protein, peppermint oil | 12g | ₹99 |
-| **Strawberry** | Oats, strawberries, dates, cashews, pea protein, lemon | 12g | ₹99 |
+| **Peanut Cocoa** | Peanuts, oats, dates, cocoa, pea protein, sea salt | 12g | $2.99 |
+| **Berry Oat** | Oats, blueberries, raspberries, dates, pea protein, almonds | 12g | $2.99 |
+| **Salted Caramel** | Dates, cashews, oats, pea protein, sea salt, vanilla | 12g | $2.99 |
+| **Mint Chip** | Oats, dark chocolate, almonds, pea protein, peppermint oil | 12g | $2.99 |
+| **Strawberry** | Oats, strawberries, dates, cashews, pea protein, lemon | 12g | $2.99 |
 
 ---
 
@@ -29,9 +29,9 @@
 
 ---
 
-## Build Your 3-Pack & Save ₹48
+## Build Your 3-Pack & Save $1.49
 
-Mix and match any 3 Munchi flavours for **₹249** (regularly ₹297 for three single bars).
+Mix and match any 3 Munchi flavours for **$7.48** (regularly $8.97 for three single bars).
 
 ---
 

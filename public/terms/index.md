@@ -9,8 +9,8 @@ By accessing or placing an order through little-darkcyan-boar-13.hostingersite.c
 
 ## 2. Products, Ingredients & Pricing
 
-- Single Munchi plant protein bars are priced at ₹99 INR.
-- Custom Mix & Match 3-Packs are priced at ₹249 INR (₹48 savings compared to three single bars).
+- Single Munchi plant protein bars are priced at $2.99 USD.
+- Custom Mix & Match 3-Packs are priced at $7.48 USD ($1.49 savings compared to three single bars).
 - All bars are cold-pressed in facilities that handle peanuts, tree nuts (almonds, cashews), and oats. Please review full ingredient lists prior to ordering.
 
 ## 3. Orders & Returns

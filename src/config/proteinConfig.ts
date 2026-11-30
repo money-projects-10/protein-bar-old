@@ -28,7 +28,7 @@ export interface MunchiFlavour {
   name: string;
   ingredients: string;
   proteinGrams: number;
-  singlePriceInr: number;
+  singlePriceUsd: number;
   accentHex: string;
   recommendedFor: string;
 }
@@ -56,11 +56,11 @@ export const MUNCHI_CONFIG = {
   discountPercent: 10,
   fromEmail: '[FROM_EMAIL]',
 
-  // Product & bundle economics (INR)
+  // Product & bundle economics (USD)
   barProteinGrams: 12,
-  singlePriceInr: 99,
-  threePackPriceInr: 249,
-  threePackSavingsInr: 48,
+  singlePriceUsd: 2.99,
+  threePackPriceUsd: 7.48,
+  threePackSavingsUsd: 1.49,
 
   // Weight & rounding constraints
   roundingIncrementGrams: 5,
@@ -88,7 +88,7 @@ export const MUNCHI_FLAVOURS: readonly MunchiFlavour[] = [
     name: 'Peanut Cocoa',
     ingredients: 'Peanuts, oats, dates, cocoa, pea protein, sea salt.',
     proteinGrams: 12,
-    singlePriceInr: 99,
+    singlePriceUsd: 2.99,
     accentHex: '#b79474',
     recommendedFor: 'Post-strength training or an afternoon nutty boost',
   },
@@ -98,7 +98,7 @@ export const MUNCHI_FLAVOURS: readonly MunchiFlavour[] = [
     name: 'Berry Oat',
     ingredients: 'Oats, blueberries, raspberries, dates, pea protein, almonds.',
     proteinGrams: 12,
-    singlePriceInr: 99,
+    singlePriceUsd: 2.99,
     accentHex: '#ab9ac4',
     recommendedFor: 'Morning commute or balanced mid-day snack',
   },
@@ -108,7 +108,7 @@ export const MUNCHI_FLAVOURS: readonly MunchiFlavour[] = [
     name: 'Salted Caramel',
     ingredients: 'Dates, cashews, oats, pea protein, sea salt, vanilla.',
     proteinGrams: 12,
-    singlePriceInr: 99,
+    singlePriceUsd: 2.99,
     accentHex: '#d1ad6c',
     recommendedFor: 'Pre-run carbs paired with steady plant protein',
   },
@@ -118,7 +118,7 @@ export const MUNCHI_FLAVOURS: readonly MunchiFlavour[] = [
     name: 'Mint Chip',
     ingredients: 'Oats, dark chocolate, almonds, pea protein, peppermint oil.',
     proteinGrams: 12,
-    singlePriceInr: 99,
+    singlePriceUsd: 2.99,
     accentHex: '#94bdb4',
     recommendedFor: 'Refreshing afternoon pick-me-up without a sugar crash',
   },
@@ -128,7 +128,7 @@ export const MUNCHI_FLAVOURS: readonly MunchiFlavour[] = [
     name: 'Strawberry',
     ingredients: 'Oats, strawberries, dates, cashews, pea protein, lemon.',
     proteinGrams: 12,
-    singlePriceInr: 99,
+    singlePriceUsd: 2.99,
     accentHex: '#d396a7',
     recommendedFor: 'Light pre-workout bite or post-cardio snack',
   },

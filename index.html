@@ -126,8 +126,8 @@
                   "brand": { "@type": "Brand", "name": "Munchi" },
                   "offers": {
                     "@type": "Offer",
-                    "price": "99",
-                    "priceCurrency": "INR",
+                    "price": "2.99",
+                    "priceCurrency": "USD",
                     "availability": "https://schema.org/InStock",
                     "url": "https://little-darkcyan-boar-13.hostingersite.com/#shop"
                   }
@@ -143,8 +143,8 @@
                   "brand": { "@type": "Brand", "name": "Munchi" },
                   "offers": {
                     "@type": "Offer",
-                    "price": "99",
-                    "priceCurrency": "INR",
+                    "price": "2.99",
+                    "priceCurrency": "USD",
                     "availability": "https://schema.org/InStock",
                     "url": "https://little-darkcyan-boar-13.hostingersite.com/#shop"
                   }
@@ -160,8 +160,8 @@
                   "brand": { "@type": "Brand", "name": "Munchi" },
                   "offers": {
                     "@type": "Offer",
-                    "price": "99",
-                    "priceCurrency": "INR",
+                    "price": "2.99",
+                    "priceCurrency": "USD",
                     "availability": "https://schema.org/InStock",
                     "url": "https://little-darkcyan-boar-13.hostingersite.com/#shop"
                   }
@@ -177,8 +177,8 @@
                   "brand": { "@type": "Brand", "name": "Munchi" },
                   "offers": {
                     "@type": "Offer",
-                    "price": "99",
-                    "priceCurrency": "INR",
+                    "price": "2.99",
+                    "priceCurrency": "USD",
                     "availability": "https://schema.org/InStock",
                     "url": "https://little-darkcyan-boar-13.hostingersite.com/#shop"
                   }
@@ -194,8 +194,8 @@
                   "brand": { "@type": "Brand", "name": "Munchi" },
                   "offers": {
                     "@type": "Offer",
-                    "price": "99",
-                    "priceCurrency": "INR",
+                    "price": "2.99",
+                    "priceCurrency": "USD",
                     "availability": "https://schema.org/InStock",
                     "url": "https://little-darkcyan-boar-13.hostingersite.com/#shop"
                   }
@@ -228,7 +228,7 @@
                 "name": "How much do I save with a custom 3-pack?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Building a Mix & Match 3-Pack costs ₹249, saving ₹48 compared to three single bars at ₹99 each."
+                  "text": "Building a Mix & Match 3-Pack costs $7.48, saving $1.49 compared to three single bars at $2.99 each."
                 }
               }
             ]
@@ -260,6 +260,8 @@
         background: #ffffff;
         color: var(--text-dark);
         font-family: 'Open Sans', Arial, Helvetica, sans-serif;
+        -webkit-text-size-adjust: 100%;
+        overflow-x: hidden;
       }
 
       body {
@@ -269,6 +271,15 @@
         font-family: 'Open Sans', Arial, Helvetica, sans-serif;
         font-size: 15px;
         line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      body.cart-open {
+        overflow: hidden;
+      }
+
+      section[id] {
+        scroll-margin-top: 12px;
       }
 
       h1,
@@ -282,6 +293,7 @@
       a {
         color: var(--brand-green);
         text-decoration: none;
+        -webkit-tap-highlight-color: rgba(47, 79, 62, 0.14);
       }
 
       a:hover {
@@ -291,6 +303,8 @@
       button {
         font-family: 'Open Sans', Arial, Helvetica, sans-serif;
         cursor: pointer;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: rgba(47, 79, 62, 0.14);
       }
 
       button:focus-visible,
@@ -668,7 +682,6 @@
         padding: 16px;
         display: flex;
         flex-direction: column;
-        justify-content: space-between;
       }
 
       .card-img-wrap {
@@ -680,6 +693,14 @@
         display: flex;
         justify-content: center;
         align-items: center;
+      }
+
+      .card-details {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        flex: 1;
+        min-width: 0;
       }
 
       .card .pk {
@@ -732,30 +753,269 @@
         padding: 52px 0;
       }
 
-      .glow {
+      .pack-builder {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 20px;
-        margin-bottom: 24px;
+        grid-template-columns: 1.45fr 1fr;
+        gap: 24px;
+        align-items: start;
       }
 
-      .slot {
+      .pack-picker-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+
+      .pack-picker-title {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 600;
+        color: #1a1a1a;
+      }
+
+      .pack-picker-hint {
+        margin: 0;
+        font-size: 13px;
+        color: var(--text-muted);
+      }
+
+      .thumbs {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+
+      .thumb {
+        background: #ffffff;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 14px 12px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .thumb.picked {
+        border-color: var(--brand-green);
+        background: #f4f8f5;
+      }
+
+      .thumb-box {
+        width: 100%;
+        background: #f9f9f9;
+        border: 1px solid #eeeeee;
+        border-radius: 6px;
+        padding: 12px 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .thumb-spr {
+        display: block;
+        width: 52px;
+        aspect-ratio: 411 / 857;
+      }
+
+      .thumb-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .thumb-name {
+        font-size: 13.5px;
+        font-weight: 600;
+        color: #1a1a1a;
+      }
+
+      .thumb-sub {
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      .thumb-stepper {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        width: 100%;
+      }
+
+      .thumb-step-btn {
+        width: 34px;
+        height: 32px;
+        background: #ffffff;
+        color: var(--text-dark);
+        border: 1px solid #cfcfcf;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: 600;
+        line-height: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .thumb-step-btn:hover:not(:disabled) {
+        background: var(--bg-soft);
+        border-color: var(--brand-green);
+      }
+
+      .thumb-step-btn.plus {
+        background: var(--brand-green);
+        border-color: var(--brand-green);
+        color: #ffffff;
+      }
+
+      .thumb-step-btn.plus:hover:not(:disabled) {
+        background: var(--brand-green-dark);
+        border-color: var(--brand-green-dark);
+      }
+
+      .thumb-step-btn:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+
+      .thumb-ring {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 28px;
+        height: 32px;
+        padding: 0 6px;
+        border: 1px solid #e0e0e0;
+        border-radius: 6px;
+        background: #ffffff;
+        font-size: 13px;
+        color: var(--text-dark);
+        font-weight: 600;
+      }
+
+      .thumb.picked .thumb-ring {
+        border-color: var(--brand-green);
+        color: var(--brand-green);
+      }
+
+      .pack-summary {
         background: #ffffff;
         border: 1px solid var(--border);
         border-radius: 6px;
         padding: 20px;
-        min-height: 230px;
+      }
+
+      .pack-summary-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .pack-summary-title {
+        margin: 0;
+        font-size: 17px;
+        font-weight: 600;
+        color: #1a1a1a;
+      }
+
+      .pack-summary-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .pack-count-badge {
+        font-size: 12px;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 4px;
+        background: var(--bg-soft);
+        border: 1px solid var(--border);
+        color: var(--text-dark);
+      }
+
+      .pack-count-badge.ready {
+        background: #edf5ef;
+        border-color: var(--brand-green);
+        color: var(--brand-green);
+      }
+
+      .pack-clear-btn {
+        background: transparent;
+        border: 0;
+        padding: 0;
+        font-size: 12.5px;
+        color: var(--text-muted);
+        text-decoration: underline;
+      }
+
+      .pack-clear-btn[hidden] {
+        display: none;
+      }
+
+      .glow {
         display: flex;
         flex-direction: column;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+
+      .slot {
+        background: #fafafa;
+        border: 1px dashed #d4d4d4;
+        border-radius: 6px;
+        padding: 9px 12px;
+        min-height: 54px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        text-align: left;
+      }
+
+      .slot.filled {
+        background: #f4f8f5;
+        border-style: solid;
+        border-color: var(--brand-green);
+      }
+
+      .slot-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+      }
+
+      .slot-num {
+        width: 24px;
+        height: 24px;
+        border-radius: 4px;
+        background: #ffffff;
+        border: 1px solid #dcdcdc;
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-muted);
+        display: inline-flex;
         align-items: center;
         justify-content: center;
-        text-align: center;
+        flex-shrink: 0;
+      }
+
+      .slot.filled .slot-num {
+        display: none;
       }
 
       .slot-empty-msg {
-        font-size: 13.5px;
-        color: #888888;
-        font-weight: 600;
+        font-size: 13px;
+        color: #777777;
       }
 
       .slot.filled .slot-empty-msg {
@@ -764,9 +1024,9 @@
 
       .slot-bar {
         display: none;
-        width: 72px;
+        width: 22px;
         aspect-ratio: 411 / 857;
-        margin-bottom: 10px;
+        flex-shrink: 0;
       }
 
       .slot.filled .slot-bar {
@@ -778,7 +1038,6 @@
         font-size: 13.5px;
         font-weight: 600;
         color: #1a1a1a;
-        margin-bottom: 8px;
       }
 
       .slot.filled .slot-label {
@@ -790,99 +1049,58 @@
         background: #ffffff;
         color: var(--text-muted);
         border: 1px solid #d4d4d4;
-        border-radius: 6px;
-        padding: 4px 12px;
+        border-radius: 4px;
+        padding: 4px 10px;
         font-size: 12px;
         font-weight: 600;
+        flex-shrink: 0;
+      }
+
+      .slot-rm:hover {
+        color: #1a1a1a;
+        border-color: #999999;
       }
 
       .slot.filled .slot-rm {
         display: inline-block;
       }
 
-      .thumbs {
-        display: grid;
-        grid-template-columns: repeat(5, 1fr);
-        gap: 14px;
-        margin-bottom: 24px;
-      }
-
-      .thumb {
-        background: #ffffff;
-        border: 1px solid var(--border);
-        border-radius: 6px;
-        padding: 14px 10px;
+      .pack-pricing {
+        border-top: 1px solid #ececec;
+        padding-top: 12px;
+        margin-bottom: 14px;
         display: flex;
         flex-direction: column;
-        align-items: center;
-        text-align: center;
-        gap: 8px;
+        gap: 6px;
+        font-size: 13.5px;
       }
 
-      .thumb.picked {
-        border-color: var(--brand-green);
-        background: #f3f7f4;
-      }
-
-      .thumb-box {
+      .pack-price-line {
         display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 4px 0;
+        justify-content: space-between;
+        color: var(--text-muted);
       }
 
-      .thumb-spr {
-        display: block;
-        width: 48px;
-        aspect-ratio: 411 / 857;
-      }
-
-      .thumb-name {
-        font-size: 13px;
+      .pack-price-line.savings {
+        color: var(--brand-green);
         font-weight: 600;
+      }
+
+      .pack-price-line.total {
+        padding-top: 6px;
+        border-top: 1px solid #f0f0f0;
+        font-size: 16px;
+        font-weight: 700;
         color: #1a1a1a;
       }
 
-      .thumb-ring {
-        display: inline-block;
-        min-width: 24px;
-        height: 22px;
-        padding: 0 6px;
-        border: 1px solid #d4d4d4;
-        border-radius: 4px;
-        background: #f9f9f9;
-        font-size: 12px;
-        line-height: 20px;
-        color: var(--text-dark);
-        font-weight: 600;
-      }
-
-      .thumb.picked .thumb-ring {
-        background: var(--brand-green);
-        border-color: var(--brand-green);
-        color: #ffffff;
-      }
-
-      .range-cta-row {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 16px;
-        flex-wrap: wrap;
-      }
-
-      .range-price-note {
-        font-size: 14px;
-        color: var(--text-muted);
-        font-weight: 600;
-      }
-
       #buy {
+        width: 100%;
         background: var(--brand-green);
         color: #ffffff;
         border: 1px solid var(--brand-green);
         border-radius: 6px;
-        padding: 12px 26px;
+        padding: 12px 20px;
         font-family: 'Poppins', Arial, Helvetica, sans-serif;
         font-size: 14.5px;
         font-weight: 600;
@@ -1039,39 +1257,80 @@
         margin: 12px 0;
       }
 
-      .cart-table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 13px;
+      .cart-items-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
       }
 
-      .cart-table th,
-      .cart-table td {
+      .cart-item {
         border: 1px solid var(--border);
-        padding: 9px;
-        text-align: left;
-        vertical-align: middle;
+        border-radius: 6px;
+        padding: 12px;
+        background: #ffffff;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
       }
 
-      .cart-table th {
-        background: var(--bg-soft);
+      .cart-item-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .cart-item-name {
+        margin: 0 0 2px;
+        font-size: 13.5px;
         font-weight: 600;
+        color: #1a1a1a;
+        line-height: 1.35;
+      }
+
+      .cart-item-unit {
+        font-size: 12px;
+        color: var(--text-muted);
+      }
+
+      .cart-item-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
       }
 
       .cart-qty-ctrl {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
+        gap: 8px;
       }
 
       .cart-qty-btn {
         background: var(--bg-soft);
         border: 1px solid #d4d4d4;
-        border-radius: 4px;
-        width: 24px;
-        height: 24px;
+        border-radius: 6px;
+        width: 34px;
+        height: 34px;
+        font-size: 15px;
         font-weight: 700;
         color: var(--text-dark);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .cart-qty-val {
+        min-width: 20px;
+        text-align: center;
+        font-size: 13.5px;
+        font-weight: 600;
+      }
+
+      .cart-item-total {
+        font-size: 14.5px;
+        font-weight: 700;
+        color: #1a1a1a;
       }
 
       .cart-rm-btn {
@@ -1079,12 +1338,13 @@
         border: 0;
         color: #b42318;
         text-decoration: underline;
-        font-size: 12px;
-        padding: 0;
+        font-size: 12.5px;
+        padding: 4px 2px;
+        flex-shrink: 0;
       }
 
       .cart-foot {
-        padding: 18px 20px;
+        padding: 16px 20px calc(18px + env(safe-area-inset-bottom));
         border-top: 1px solid var(--border);
         background: var(--bg-soft);
       }
@@ -1105,13 +1365,14 @@
 
       .cart-checkout {
         width: 100%;
+        min-height: 46px;
         background: var(--brand-green);
         color: #ffffff;
         border: 1px solid var(--brand-green);
         border-radius: 6px;
         padding: 12px;
         font-family: 'Poppins', Arial, Helvetica, sans-serif;
-        font-size: 14px;
+        font-size: 14.5px;
         font-weight: 600;
       }
 
@@ -1139,34 +1400,250 @@
         .inside-grid {
           grid-template-columns: repeat(2, 1fr);
         }
+        .pack-builder {
+          grid-template-columns: 1fr;
+        }
       }
 
       @media (max-width: 760px) {
+        .promo-bar {
+          font-size: 12px;
+          padding: 8px 12px;
+        }
+        .container {
+          padding: 0 16px;
+        }
         .nav-inner {
           flex-wrap: wrap;
-          padding: 12px 20px;
+          padding: 10px 16px;
+          gap: 10px;
+          min-height: 0;
+        }
+        .brand {
+          order: 1;
+        }
+        .brand-logo {
+          height: 34px;
+        }
+        .nav-right {
+          order: 2;
+          margin-left: auto;
+        }
+        .cart-btn {
+          min-height: 40px;
+          padding: 8px 14px;
         }
         .nav-links {
-          gap: 16px;
+          order: 3;
+          flex: 1 0 100%;
+          justify-content: space-between;
+          gap: 8px;
+          border-top: 1px solid #eeeeee;
+          padding-top: 8px;
+        }
+        .nav-links a {
+          font-size: 13.5px;
+          padding: 6px 4px;
+          min-height: 36px;
+          display: inline-flex;
+          align-items: center;
+        }
+        .hero-title {
+          font-size: 26px;
+        }
+        .hero-sub {
+          font-size: 15px;
+        }
+        .hero-list {
+          font-size: 14px;
+          margin-bottom: 18px;
+        }
+        .hero-actions {
+          gap: 10px;
+        }
+        .hero-actions .btn-primary,
+        .hero-actions .btn-secondary {
+          flex: 1 1 calc(50% - 5px);
+          min-height: 44px;
+          padding: 11px 14px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .hero-box {
+          padding: 18px 14px;
+        }
+        .hero-stage {
+          gap: 8px;
+          margin-bottom: 12px;
+        }
+        .hero-arrow {
+          min-height: 40px;
+          padding: 8px 11px;
+        }
+        .hero-bar {
+          width: 116px;
+        }
+        .hero-flav-ing {
+          min-height: 0;
+          margin-bottom: 14px;
+        }
+        .hero-pills {
+          gap: 6px;
+        }
+        .hero-thumb-link {
+          min-height: 36px;
+          padding: 6px 10px;
+        }
+        .sec-head-wrap {
+          margin-bottom: 24px;
+        }
+        .sec-head {
+          font-size: 23px;
+        }
+        #flavors,
+        #inside,
+        #shop,
+        #range {
+          padding: 34px 0;
         }
         .hero-grid,
-        .glow,
         .ft-top,
-        .ft-cols,
         .inside-grid {
           grid-template-columns: 1fr;
+          gap: 24px;
         }
-        .cards {
-          grid-template-columns: 1fr;
+        .inside-grid {
+          gap: 12px;
+        }
+        .inside-card {
+          display: flex;
+          align-items: flex-start;
+          gap: 14px;
+          padding: 16px;
+        }
+        .inside-badge {
+          margin-bottom: 0;
+          flex-shrink: 0;
         }
         .thumbs {
           grid-template-columns: repeat(2, 1fr);
+          gap: 10px;
+        }
+        .thumb {
+          padding: 12px 10px;
+        }
+        .thumb:last-child:nth-child(odd) {
+          grid-column: 1 / -1;
+          display: grid;
+          grid-template-columns: 76px 1fr;
+          column-gap: 12px;
+          row-gap: 8px;
+          text-align: left;
+          align-items: center;
+        }
+        .thumb:last-child:nth-child(odd) .thumb-box {
+          grid-row: 1 / span 2;
+          height: 100%;
+          padding: 10px 6px;
+        }
+        .thumb:last-child:nth-child(odd) .thumb-spr {
+          width: 44px;
+        }
+        .thumb:last-child:nth-child(odd) .thumb-stepper {
+          justify-content: flex-start;
+        }
+        .thumb-step-btn {
+          width: 38px;
+          height: 38px;
+        }
+        .thumb-ring {
+          height: 38px;
+          min-width: 32px;
+        }
+        .pack-summary {
+          padding: 16px;
+        }
+        .slot-rm {
+          min-height: 34px;
+          padding: 6px 12px;
+        }
+        #buy {
+          min-height: 46px;
+        }
+        .ft-cols {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 24px 16px;
+        }
+        .ft-links a {
+          padding: 3px 0;
+          display: inline-block;
+        }
+        .ft-bottom {
+          flex-direction: column;
+          gap: 6px;
+          margin-top: 24px;
+        }
+        .cart-head {
+          padding: 14px 16px;
+        }
+        .cart-close {
+          min-height: 38px;
+          padding: 6px 14px;
+        }
+        .cart-body {
+          padding: 16px;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .cards {
+          grid-template-columns: 1fr;
+          gap: 12px;
+        }
+        .card {
+          display: grid;
+          grid-template-columns: 92px 1fr;
+          gap: 14px;
+          padding: 14px;
+          align-items: stretch;
+        }
+        .card-img-wrap {
+          margin-bottom: 0;
+          padding: 12px 8px;
+        }
+        .card .pk {
+          width: 64px;
+        }
+        .card-name {
+          font-size: 15.5px;
+          margin-bottom: 4px;
+        }
+        .card-ing {
+          font-size: 12.5px;
+          margin-bottom: 10px;
+        }
+        .card-price {
+          margin-bottom: 8px;
+        }
+        .card .add {
+          min-height: 42px;
+        }
+      }
+
+      @media (max-width: 400px) {
+        .hero-actions .btn-primary,
+        .hero-actions .btn-secondary {
+          flex: 1 1 100%;
+        }
+        .ft-cols {
+          grid-template-columns: 1fr;
         }
       }
     </style>
   </head>
   <body>
-    <div class="promo-bar">Free shipping across India on orders over ₹499</div>
+    <div class="promo-bar">Free US shipping on orders over $35</div>
 
     <!-- Header & Navbar -->
     <header id="nav">
@@ -1202,7 +1679,7 @@
               <li>12g clean plant protein per 50g bar</li>
               <li>Cold-pressed daily and wrapped the same day</li>
               <li>5 flavours: Peanut Cocoa, Berry Oat, Salted Caramel, Mint Chip, Strawberry</li>
-              <li>₹99 single bar or Mix &amp; Match 3-Pack for ₹249 (Save ₹48)</li>
+              <li>$2.99 single bar or Mix &amp; Match 3-Pack for $7.48 (Save $1.49)</li>
             </ul>
             <div class="hero-actions">
               <a href="#shop" class="btn-primary">Shop Now</a>
@@ -1264,7 +1741,7 @@
       <div class="container">
         <div class="sec-head-wrap">
           <h2 class="sec-head">Shop Single Bars</h2>
-          <p class="sec-sub">Five bold flavours. 12g plant protein each. ₹99 per bar.</p>
+          <p class="sec-sub">Five bold flavours. 12g plant protein each. $2.99 per bar.</p>
         </div>
         <div class="cards" id="cards"></div>
       </div>
@@ -1274,36 +1751,75 @@
     <section id="range" aria-label="Build your 3 pack">
       <div class="container">
         <div class="sec-head-wrap">
-          <h2 class="sec-head">Build Your 3-Pack &amp; Save ₹48</h2>
-          <p class="sec-sub">Pick any 3 flavours below for <strong>₹249 (Save ₹48)</strong> compared to single bars.</p>
+          <h2 class="sec-head">Build Your 3-Pack &amp; Save $1.49</h2>
+          <p class="sec-sub">Pick any 3 flavours below for <strong>$7.48</strong> (regularly $8.97 for three single bars).</p>
         </div>
 
-        <div class="glow" id="glow">
-          <div class="slot" data-slot="0">
-            <span class="slot-empty-msg">Slot 1 — Empty</span>
-            <div class="slot-bar spr"></div>
-            <span class="slot-label"></span>
-            <button type="button" class="slot-rm">Remove</button>
+        <div class="pack-builder">
+          <div class="pack-picker">
+            <div class="pack-picker-head">
+              <h3 class="pack-picker-title">1. Choose 3 bars</h3>
+              <p class="pack-picker-hint">Tap + to add any mix of flavours.</p>
+            </div>
+            <div class="thumbs" id="thumbs"></div>
           </div>
-          <div class="slot" data-slot="1">
-            <span class="slot-empty-msg">Slot 2 — Empty</span>
-            <div class="slot-bar spr"></div>
-            <span class="slot-label"></span>
-            <button type="button" class="slot-rm">Remove</button>
-          </div>
-          <div class="slot" data-slot="2">
-            <span class="slot-empty-msg">Slot 3 — Empty</span>
-            <div class="slot-bar spr"></div>
-            <span class="slot-label"></span>
-            <button type="button" class="slot-rm">Remove</button>
-          </div>
-        </div>
 
-        <div class="thumbs" id="thumbs"></div>
+          <div class="pack-summary">
+            <div class="pack-summary-head">
+              <h3 class="pack-summary-title">2. Your 3-Pack</h3>
+              <div class="pack-summary-right">
+                <span class="pack-count-badge" id="packCountBadge">0 / 3</span>
+                <button type="button" class="pack-clear-btn" id="packClearBtn" hidden>Clear</button>
+              </div>
+            </div>
 
-        <div class="range-cta-row">
-          <button type="button" id="buy" disabled>Select 3 bars</button>
-          <span class="range-price-note">3-Pack Price: ₹249 (Save ₹48)</span>
+            <div class="glow" id="glow">
+              <div class="slot" data-slot="0">
+                <div class="slot-left">
+                  <span class="slot-num">1</span>
+                  <span class="slot-empty-msg">Pick your 1st flavour</span>
+                  <div class="slot-bar spr" aria-hidden="true"></div>
+                  <span class="slot-label"></span>
+                </div>
+                <button type="button" class="slot-rm">Remove</button>
+              </div>
+              <div class="slot" data-slot="1">
+                <div class="slot-left">
+                  <span class="slot-num">2</span>
+                  <span class="slot-empty-msg">Pick your 2nd flavour</span>
+                  <div class="slot-bar spr" aria-hidden="true"></div>
+                  <span class="slot-label"></span>
+                </div>
+                <button type="button" class="slot-rm">Remove</button>
+              </div>
+              <div class="slot" data-slot="2">
+                <div class="slot-left">
+                  <span class="slot-num">3</span>
+                  <span class="slot-empty-msg">Pick your 3rd flavour</span>
+                  <div class="slot-bar spr" aria-hidden="true"></div>
+                  <span class="slot-label"></span>
+                </div>
+                <button type="button" class="slot-rm">Remove</button>
+              </div>
+            </div>
+
+            <div class="pack-pricing">
+              <div class="pack-price-line">
+                <span>3 single bars value</span>
+                <span><s>$8.97</s></span>
+              </div>
+              <div class="pack-price-line savings">
+                <span>3-Pack savings</span>
+                <span>-$1.49</span>
+              </div>
+              <div class="pack-price-line total">
+                <span>3-Pack Total</span>
+                <span>$7.48</span>
+              </div>
+            </div>
+
+            <button type="button" id="buy" disabled>Pick 3 bars</button>
+          </div>
         </div>
       </div>
     </section>
@@ -1372,7 +1888,7 @@
         <p class="cart-ship" id="cartShipMsg"></p>
         <div class="cart-sub-row">
           <span>Subtotal</span>
-          <span id="cartSubtotal">₹0</span>
+          <span id="cartSubtotal">$0.00</span>
         </div>
         <button type="button" id="cartCheckout" class="cart-checkout" disabled>Proceed to Checkout</button>
         <div id="cartMsg" class="cart-msg" hidden></div>
@@ -1553,13 +2069,13 @@
       const cartCheckoutBtn = document.getElementById('cartCheckout');
       const cartMsgEl = document.getElementById('cartMsg');
 
-      const SINGLE_BAR_PRICE = 99;
-      const THREE_PACK_PRICE = 249;
-      const THREE_PACK_SAVINGS = 48;
-      const FREE_SHIPPING_THRESHOLD = 499;
+      const SINGLE_BAR_PRICE = 2.99;
+      const THREE_PACK_PRICE = 7.48;
+      const THREE_PACK_SAVINGS = 1.49;
+      const FREE_SHIPPING_THRESHOLD = 35;
 
-      function formatInr(amount) {
-        return `₹${Math.round(amount).toLocaleString('en-IN')}`;
+      function formatUsd(amount) {
+        return `$${Number(amount).toFixed(2)}`;
       }
 
       function escapeHtmlText(str) {
@@ -1591,8 +2107,8 @@
 
         if (cartItems.length === 0) {
           cartBodyEl.innerHTML = '<p class="cart-empty">Your shopping cart is empty.</p>';
-          cartSubtotalEl.textContent = formatInr(0);
-          cartShipMsgEl.textContent = `Add ${formatInr(FREE_SHIPPING_THRESHOLD)} more for free shipping across India.`;
+          cartSubtotalEl.textContent = formatUsd(0);
+          cartShipMsgEl.textContent = `Add ${formatUsd(FREE_SHIPPING_THRESHOLD)} more for free US shipping.`;
           cartCheckoutBtn.disabled = true;
           return;
         }
@@ -1601,42 +2117,37 @@
         const remainingForFreeShip = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
         cartShipMsgEl.textContent =
           remainingForFreeShip === 0
-            ? 'You qualify for free shipping across India!'
-            : `Add ${formatInr(remainingForFreeShip)} more for free shipping across India.`;
-        cartSubtotalEl.textContent = formatInr(subtotal);
+            ? 'You qualify for free US shipping!'
+            : `Add ${formatUsd(remainingForFreeShip)} more for free US shipping.`;
+        cartSubtotalEl.textContent = formatUsd(subtotal);
         cartCheckoutBtn.disabled = false;
 
         cartBodyEl.innerHTML = `
-          <table class="cart-table">
-            <thead>
-              <tr>
-                <th>Item</th>
-                <th>Qty</th>
-                <th>Total</th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody>
-              ${cartItems
-                .map(
-                  (item, idx) => `
-                <tr>
-                  <td><strong>${escapeHtmlText(item.name)}</strong><br /><small>${formatInr(item.unitPrice)} each</small></td>
-                  <td>
-                    <div class="cart-qty-ctrl">
-                      <button type="button" class="cart-qty-btn" data-cart-dec="${idx}" aria-label="Decrease quantity">-</button>
-                      <span>${item.qty}</span>
-                      <button type="button" class="cart-qty-btn" data-cart-inc="${idx}" aria-label="Increase quantity">+</button>
-                    </div>
-                  </td>
-                  <td>${formatInr(item.unitPrice * item.qty)}</td>
-                  <td><button type="button" class="cart-rm-btn" data-cart-rm="${idx}">Remove</button></td>
-                </tr>
-              `
-                )
-                .join('')}
-            </tbody>
-          </table>
+          <div class="cart-items-list">
+            ${cartItems
+              .map(
+                (item, idx) => `
+              <div class="cart-item">
+                <div class="cart-item-top">
+                  <div>
+                    <p class="cart-item-name">${escapeHtmlText(item.name)}</p>
+                    <span class="cart-item-unit">${formatUsd(item.unitPrice)} each</span>
+                  </div>
+                  <button type="button" class="cart-rm-btn" data-cart-rm="${idx}">Remove</button>
+                </div>
+                <div class="cart-item-bottom">
+                  <div class="cart-qty-ctrl">
+                    <button type="button" class="cart-qty-btn" data-cart-dec="${idx}" aria-label="Decrease quantity">-</button>
+                    <span class="cart-qty-val">${item.qty}</span>
+                    <button type="button" class="cart-qty-btn" data-cart-inc="${idx}" aria-label="Increase quantity">+</button>
+                  </div>
+                  <span class="cart-item-total">${formatUsd(item.unitPrice * item.qty)}</span>
+                </div>
+              </div>
+            `
+              )
+              .join('')}
+          </div>
         `;
 
         cartBodyEl.querySelectorAll('[data-cart-dec]').forEach((btn) => {
@@ -1670,12 +2181,14 @@
       function openCart() {
         cartBackdrop.hidden = false;
         cartDrawer.hidden = false;
+        document.body.classList.add('cart-open');
         renderCartDrawer();
       }
 
       function closeCart() {
         cartBackdrop.hidden = true;
         cartDrawer.hidden = true;
+        document.body.classList.remove('cart-open');
       }
 
       basketBtn.addEventListener('click', openCart);
@@ -1687,7 +2200,7 @@
 
       cartCheckoutBtn.addEventListener('click', () => {
         const subtotal = cartItems.reduce((sum, item) => sum + item.unitPrice * item.qty, 0);
-        cartMsgEl.textContent = `Order summary ready (${cartCount} item${cartCount === 1 ? '' : 's'}, ${formatInr(subtotal)}). Live checkout is disabled in this demo.`;
+        cartMsgEl.textContent = `Order summary ready (${cartCount} item${cartCount === 1 ? '' : 's'}, ${formatUsd(subtotal)}). Live checkout is disabled in this demo.`;
         cartMsgEl.hidden = false;
       });
 
@@ -1702,16 +2215,18 @@
         const card = document.createElement('article');
         card.className = 'card';
         card.innerHTML = `
-          <div>
-            <div class="card-img-wrap">
-              <div class="pk spr" aria-hidden="true"></div>
-            </div>
-            <h3 class="card-name">${f.name}</h3>
-            <p class="card-ing">${f.ing}</p>
+          <div class="card-img-wrap">
+            <div class="pk spr" aria-hidden="true"></div>
           </div>
-          <div>
-            <p class="card-price">${formatInr(SINGLE_BAR_PRICE)}</p>
-            <button type="button" class="add">Add to Cart</button>
+          <div class="card-details">
+            <div>
+              <h3 class="card-name">${f.name}</h3>
+              <p class="card-ing">${f.ing}</p>
+            </div>
+            <div>
+              <p class="card-price">${formatUsd(SINGLE_BAR_PRICE)}</p>
+              <button type="button" class="add">Add to Cart</button>
+            </div>
           </div>
         `;
         const pk = card.querySelector('.pk');
@@ -1736,27 +2251,46 @@
       const slotEls = [...rangeEl.querySelectorAll('.slot')];
       const thumbsEl = document.getElementById('thumbs');
       const buyBtn = document.getElementById('buy');
+      const packCountBadge = document.getElementById('packCountBadge');
+      const packClearBtn = document.getElementById('packClearBtn');
       let buyFeedbackTimer = 0;
 
       const thumbEls = FLAVS.map((f, idx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'thumb';
-        btn.setAttribute('aria-label', `Add ${f.name} to 3 pack`);
-        btn.innerHTML = `
-          <span class="thumb-box"><span class="thumb-spr spr"></span></span>
-          <span class="thumb-name">${f.name}</span>
-          <span class="thumb-ring" aria-hidden="true">0</span>
+        const card = document.createElement('div');
+        card.className = 'thumb';
+        card.innerHTML = `
+          <div class="thumb-box"><span class="thumb-spr spr" aria-hidden="true"></span></div>
+          <div class="thumb-meta">
+            <span class="thumb-name">${f.name}</span>
+            <span class="thumb-sub">12g protein</span>
+          </div>
+          <div class="thumb-stepper">
+            <button type="button" class="thumb-step-btn minus" aria-label="Remove one ${f.name} from 3-pack" disabled>-</button>
+            <span class="thumb-ring" aria-live="polite">0</span>
+            <button type="button" class="thumb-step-btn plus" aria-label="Add one ${f.name} to 3-pack">+</button>
+          </div>
         `;
-        applySpr(btn.querySelector('.thumb-spr'), f.box, 4);
-        btn.addEventListener('click', () => {
+        applySpr(card.querySelector('.thumb-spr'), f.box, 4);
+
+        const minusBtn = card.querySelector('.minus');
+        const plusBtn = card.querySelector('.plus');
+
+        plusBtn.addEventListener('click', () => {
           const emptyIdx = pack.indexOf(null);
           if (emptyIdx !== -1) {
             setPackSlot(emptyIdx, idx);
           }
         });
-        thumbsEl.appendChild(btn);
-        return btn;
+
+        minusBtn.addEventListener('click', () => {
+          const lastIdx = pack.lastIndexOf(idx);
+          if (lastIdx !== -1) {
+            setPackSlot(lastIdx, null);
+          }
+        });
+
+        thumbsEl.appendChild(card);
+        return card;
       });
 
       slotEls.forEach((slotEl, sIdx) => {
@@ -1766,24 +2300,41 @@
         });
       });
 
+      packClearBtn.addEventListener('click', () => {
+        for (let i = 0; i < 3; i++) {
+          setPackSlot(i, null);
+        }
+      });
+
       function renderPackUI() {
         const counts = [0, 0, 0, 0, 0];
+        let totalSelected = 0;
         pack.forEach((fIdx) => {
-          if (fIdx !== null) counts[fIdx]++;
+          if (fIdx !== null) {
+            counts[fIdx]++;
+            totalSelected++;
+          }
         });
 
-        thumbEls.forEach((btn, idx) => {
+        const isFull = totalSelected === 3;
+        packCountBadge.textContent = `${totalSelected} / 3`;
+        packCountBadge.classList.toggle('ready', isFull);
+        packClearBtn.hidden = totalSelected === 0;
+
+        thumbEls.forEach((card, idx) => {
           const c = counts[idx];
-          btn.classList.toggle('picked', c > 0);
-          btn.querySelector('.thumb-ring').textContent = c > 0 ? String(c) : '0';
+          card.classList.toggle('picked', c > 0);
+          card.querySelector('.thumb-ring').textContent = String(c);
+          card.querySelector('.minus').disabled = c === 0;
+          card.querySelector('.plus').disabled = isFull;
         });
 
         if (buyFeedbackTimer) return;
-        const missing = pack.filter((v) => v === null).length;
+        const missing = 3 - totalSelected;
         if (missing === 0) {
           buyBtn.disabled = false;
           buyBtn.classList.remove('added');
-          buyBtn.textContent = 'Add 3-Pack to Cart';
+          buyBtn.textContent = `Add 3-Pack to Cart — ${formatUsd(THREE_PACK_PRICE)}`;
         } else {
           buyBtn.disabled = true;
           buyBtn.classList.remove('added');
@@ -1898,8 +2449,8 @@
           }
           return {
             pack: names,
-            priceInr: THREE_PACK_PRICE,
-            savingsInr: THREE_PACK_SAVINGS,
+            priceUsd: THREE_PACK_PRICE,
+            savingsUsd: THREE_PACK_SAVINGS,
             addedToCart: Boolean(addToCart),
             cartCount,
           };
@@ -1961,11 +2512,11 @@
                   type: 'text',
                   text: JSON.stringify({
                     brand: 'Munchi',
-                    currency: 'INR',
+                    currency: 'USD',
                     proteinPerBar: '12g plant protein',
-                    singlePriceInr: 99,
-                    threePackPriceInr: 249,
-                    threePackSavingsInr: 48,
+                    singlePriceUsd: 2.99,
+                    threePackPriceUsd: 7.48,
+                    threePackSavingsUsd: 1.49,
                     flavours: bridge ? bridge.flavours : FALLBACK_CATALOG,
                   }),
                 },
@@ -1994,7 +2545,7 @@
 
         safeRegister({
           name: 'build_three_pack',
-          description: 'Fill all three slots of the Mix & Match 3-Pack builder (₹249, save ₹48) and optionally add it to the shopping bag.',
+          description: 'Fill all three slots of the Mix & Match 3-Pack builder ($7.48, save $1.49) and optionally add it to the shopping bag.',
           inputSchema: {
             type: 'object',
             properties: {
@@ -2018,7 +2569,7 @@
 
         safeRegister({
           name: 'add_to_cart',
-          description: 'Add one or more single Munchi flavour bars (₹99 each) to the shopping basket.',
+          description: 'Add one or more single Munchi flavour bars ($2.99 each) to the shopping basket.',
           inputSchema: {
             type: 'object',
             properties: {
