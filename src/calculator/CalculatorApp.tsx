@@ -677,7 +677,7 @@ export default function CalculatorApp() {
                     href={packUrl}
                     className="min-h-[46px] px-5 rounded-full bg-[#f0e8e0] text-[#1c1a1f] text-sm font-bold inline-flex items-center justify-center gap-2 hover:bg-white transition-colors whitespace-nowrap shrink-0"
                   >
-                    Build your 3-pack ($7.48)
+                    Build your 3-pack (₹249)
                     <ArrowRight className="w-4 h-4" />
                   </a>
                 </div>

@@ -30,7 +30,7 @@
     },
     {
       "name": "build_three_pack",
-      "description": "Validate and price a custom 3-pack selection ($7.48 total, saving $1.49 over single bars)."
+      "description": "Validate and price a custom 3-pack selection (₹249 total, saving ₹48 over single bars)."
     },
     {
       "name": "get_company_info",

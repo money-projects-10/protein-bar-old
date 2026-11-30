@@ -27,31 +27,31 @@ const FLAVOURS = [
     name: 'Peanut Cocoa',
     ingredients: 'Peanuts, oats, dates, cocoa, pea protein, sea salt.',
     proteinGrams: 12,
-    singlePriceUsd: 2.99,
+    singlePriceInr: 99,
   },
   {
     name: 'Berry Oat',
     ingredients: 'Oats, blueberries, raspberries, dates, pea protein, almonds.',
     proteinGrams: 12,
-    singlePriceUsd: 2.99,
+    singlePriceInr: 99,
   },
   {
     name: 'Salted Caramel',
     ingredients: 'Dates, cashews, oats, pea protein, sea salt, vanilla.',
     proteinGrams: 12,
-    singlePriceUsd: 2.99,
+    singlePriceInr: 99,
   },
   {
     name: 'Mint Chip',
     ingredients: 'Oats, dark chocolate, almonds, pea protein, peppermint oil.',
     proteinGrams: 12,
-    singlePriceUsd: 2.99,
+    singlePriceInr: 99,
   },
   {
     name: 'Strawberry',
     ingredients: 'Oats, strawberries, dates, cashews, pea protein, lemon.',
     proteinGrams: 12,
-    singlePriceUsd: 2.99,
+    singlePriceInr: 99,
   },
 ];
 
@@ -219,7 +219,7 @@ async function startServer(): Promise<void> {
             },
             {
               name: 'build_three_pack',
-              description: 'Validate and price a custom Mix & Match 3-Pack ($7.48, saving $1.49 over single bars).',
+              description: 'Validate and price a custom Mix & Match 3-Pack (₹249, saving ₹48 over single bars).',
               inputSchema: {
                 type: 'object',
                 properties: {
@@ -272,8 +272,9 @@ async function startServer(): Promise<void> {
                 type: 'text',
                 text: JSON.stringify({
                   brand: 'Munchi',
-                  threePackPriceUsd: 7.48,
-                  threePackSavingsUsd: 1.49,
+                  currency: 'INR',
+                  threePackPriceInr: 249,
+                  threePackSavingsInr: 48,
                   flavours: FLAVOURS,
                 }),
               },
@@ -316,9 +317,10 @@ async function startServer(): Promise<void> {
                 type: 'text',
                 text: JSON.stringify({
                   pack: matched.map((m) => m!.name),
-                  priceUsd: 7.48,
-                  savingsUsd: 1.49,
-                  singleEquivalentUsd: 8.97,
+                  currency: 'INR',
+                  priceInr: 249,
+                  savingsInr: 48,
+                  singleEquivalentInr: 297,
                 }),
               },
             ],
