@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --munchi-cream: #f0e8e0;
+    --munchi-paper: #fbf7f0;
+    --munchi-ink: #1c1a1f;
+    --munchi-dark: #191a1e;
+    --munchi-plum: #ab9ac4;
+    --munchi-caramel: #d1ad6c;
+    --munchi-mint: #94bdb4;
+    --munchi-berry: #d396a7;
+    --munchi-cocoa: #b79474;
+  }
+
+  html {
+    background-color: var(--munchi-cream);
+    color: var(--munchi-ink);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--munchi-cream);
+    color: var(--munchi-ink);
+  }
+}
+
+.font-disp {
+  font-family: 'Archivo Black', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+  line-height: 0.96;
+}
+
+.font-mono-num {
+  font-family: 'DM Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.munchi-range {
+  accent-color: #1c1a1f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,27 @@
+# Agent-Ready Headers & Markdown Content Negotiation for Apache / Hostinger
+<IfModule mod_mime.c>
+  AddType text/markdown .md
+  AddType application/json .json
+  AddType application/xml .xml
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set Vary "Accept"
+  <FilesMatch "^(index\.html?)?$">
+    Header append Link "</llms.txt>; rel=\"llms-txt\", </index.md>; rel=\"alternate\"; type=\"text/markdown\", </sitemap.xml>; rel=\"sitemap\"; type=\"application/xml\", </.well-known/mcp/server-card.json>; rel=\"mcp-server-card\"; type=\"application/json\""
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # Serve Markdown when client/agent sends Accept: text/markdown
+  RewriteCond %{HTTP:Accept} text/markdown [NC]
+  RewriteRule ^$ index.md [L,T=text/markdown;charset=UTF-8]
+
+  RewriteCond %{HTTP:Accept} text/markdown [NC]
+  RewriteRule ^(about|contact|terms|privacy)/?$ $1/index.md [L,T=text/markdown;charset=UTF-8]
+
+  # Ensure extensionless page routes resolve cleanly
+  RewriteRule ^(about|contact|terms|privacy)/?$ $1/index.html [L]
+</IfModule>

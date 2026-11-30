@@ -1,0 +1,7 @@
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+Disallow: /leads
+Disallow: /api/
+
+Sitemap: https://little-darkcyan-boar-13.hostingersite.com/sitemap.xml

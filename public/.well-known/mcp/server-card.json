@@ -1,0 +1,54 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server-card.schema.json",
+  "schemaVersion": "1.0",
+  "protocolVersion": "2025-11-25",
+  "name": "Munchi Foods Storefront MCP",
+  "version": "1.0.0",
+  "description": "MCP Server Card for Munchi cold-pressed plant protein bars. Inspect flavours, ingredients, nutrition, 3-pack bundle pricing, and store contact details.",
+  "endpoint": "https://little-darkcyan-boar-13.hostingersite.com/mcp",
+  "serverInfo": {
+    "name": "munchi-storefront",
+    "title": "Munchi Foods",
+    "version": "1.0.0"
+  },
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "/mcp"
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    },
+    "resources": {
+      "listChanged": false
+    }
+  },
+  "tools": [
+    {
+      "name": "list_flavours",
+      "description": "Return all five Munchi cold-pressed plant protein bar flavours with ingredients, 12g protein nutrition info, and pricing."
+    },
+    {
+      "name": "build_three_pack",
+      "description": "Validate and price a custom 3-pack selection ($7.48 total, saving $1.49 over single bars)."
+    },
+    {
+      "name": "get_company_info",
+      "description": "Return Munchi Foods contact details, legal links, and official social profiles."
+    }
+  ],
+  "resources": [
+    {
+      "uri": "https://little-darkcyan-boar-13.hostingersite.com/llms.txt",
+      "name": "llms.txt",
+      "mimeType": "text/plain"
+    },
+    {
+      "uri": "https://little-darkcyan-boar-13.hostingersite.com/index.md",
+      "name": "Homepage Markdown",
+      "mimeType": "text/markdown"
+    }
+  ],
+  "documentationUrl": "https://little-darkcyan-boar-13.hostingersite.com/llms.txt",
+  "websiteUrl": "https://little-darkcyan-boar-13.hostingersite.com/"
+}

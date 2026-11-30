@@ -1,0 +1,42 @@
+# Munchi
+
+> Munchi Foods crafts cold-pressed plant protein bars made with whole oats, nuts, and fruit—pressed daily, never baked, with 12g plant protein in every bar.
+
+Official website: https://little-darkcyan-boar-13.hostingersite.com/
+Markdown homepage: https://little-darkcyan-boar-13.hostingersite.com/index.md
+MCP Server Card: https://little-darkcyan-boar-13.hostingersite.com/.well-known/mcp/server-card.json
+
+## Flavours & Nutrition
+
+Every Munchi bar delivers 12g of plant protein from real, recognizable ingredients:
+
+- [Peanut Cocoa](https://little-darkcyan-boar-13.hostingersite.com/#shop): Peanuts, oats, dates, cocoa, pea protein, sea salt. Single bar $2.99.
+- [Berry Oat](https://little-darkcyan-boar-13.hostingersite.com/#shop): Oats, blueberries, raspberries, dates, pea protein, almonds. Single bar $2.99.
+- [Salted Caramel](https://little-darkcyan-boar-13.hostingersite.com/#shop): Dates, cashews, oats, pea protein, sea salt, vanilla. Single bar $2.99.
+- [Mint Chip](https://little-darkcyan-boar-13.hostingersite.com/#shop): Oats, dark chocolate, almonds, pea protein, peppermint oil. Single bar $2.99.
+- [Strawberry](https://little-darkcyan-boar-13.hostingersite.com/#shop): Oats, strawberries, dates, cashews, pea protein, lemon. Single bar $2.99.
+
+## Bundles & Pricing
+
+- [Mix & Match 3-Pack](https://little-darkcyan-boar-13.hostingersite.com/#range): Pick any 3 Munchi flavours for $7.48 and save $1.49 compared to buying single bars ($8.97).
+- [Daily Protein Calculator](https://little-darkcyan-boar-13.hostingersite.com/#protein): Calculate a daily protein target based on body weight, activity, and goal, and see how a 12g Munchi bar fits a balanced day.
+
+## Company & Legal Pages
+
+- [About Munchi](https://little-darkcyan-boar-13.hostingersite.com/about): Our cold-pressed daily process, ingredient standards, and story.
+- [Contact Us](https://little-darkcyan-boar-13.hostingersite.com/contact): Direct customer support, wholesale inquiries, and press contact.
+- [Terms of Service](https://little-darkcyan-boar-13.hostingersite.com/terms): Ordering, pricing, shipping, and website terms.
+- [Privacy Policy](https://little-darkcyan-boar-13.hostingersite.com/privacy): How Munchi Foods collects and protects visitor data.
+
+## Contact Details
+
+- Email: mailto:hello@munchibars.com
+- Phone: tel:+1-555-019-2834
+- Socials: [Instagram](https://instagram.com/munchibars), [TikTok](https://tiktok.com/@munchibars), [Twitter](https://twitter.com/munchibars), [YouTube](https://youtube.com/@munchibars)
+
+## Agent & Machine-Readable Endpoints
+
+- [Sitemap](https://little-darkcyan-boar-13.hostingersite.com/sitemap.xml): XML sitemap of public pages.
+- [Robots & Content Signals](https://little-darkcyan-boar-13.hostingersite.com/robots.txt): Crawler rules and Content-Signal directives.
+- [MCP Server Card](https://little-darkcyan-boar-13.hostingersite.com/.well-known/mcp/server-card.json): SEP-1649 MCP capabilities and endpoint metadata.
+- Markdown Content Negotiation: Send `Accept: text/markdown` to `/`, `/about`, `/contact`, `/terms`, or `/privacy` for clean Markdown responses.
